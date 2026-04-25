@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ted in Thailand — Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" />
+<style>
+  :root{
+    --ink:#0c1f24;
+    --teal-900:#0b2a34;
+    --teal-800:#12414d;
+    --teal-700:#1a5a66;
+    --teal-500:#2d8797;
+    --teal-300:#7fb9c1;
+    --sand-50:#f6efe3;
+    --sand-100:#ede1cd;
+    --sand-200:#dcc8a6;
+    --cream:#faf5eb;
+    --coral:#d8623b;
+    --coral-light:#ed8760;
+    --rule:rgba(12,31,36,.18);
+
+    --serif:"Fraunces", "Times New Roman", serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --sans:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;
+    padding:20px 40px;
+    mix-blend-mode:difference;color:#fff;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .nav .left{display:flex;gap:28px;align-items:center}
+  .nav .right{display:flex;gap:28px;align-items:center;justify-content:flex-end}
+  .nav .brand{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:-.01em;text-transform:none}
+  .nav .brand em{font-style:italic;font-weight:400}
+  .nav a:hover{opacity:.6}
+  .nav .dot{width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;margin-right:8px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;height:100vh;min-height:720px;overflow:hidden;
+    background:var(--teal-900);
+  }
+  .hero-img{
+    position:absolute;inset:0;
+    background-image:url('https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg');
+    background-size:cover;background-position:center;
+    transform:scale(1.08);
+    animation:kenburns 22s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{
+    0%{transform:scale(1.08) translate(0,0)}
+    100%{transform:scale(1.18) translate(-2%,-3%)}
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,rgba(11,42,52,.45) 0%,rgba(11,42,52,.15) 30%,rgba(11,42,52,.15) 60%,rgba(11,42,52,.75) 100%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;height:100%;
+    display:grid;grid-template-rows:1fr auto;
+    padding:120px 40px 40px;color:#fff;
+  }
+  .hero-quote{
+    max-width:1100px;margin:auto 0;
+    font-family:var(--serif);
+    font-weight:300;font-style:italic;
+    font-size:clamp(40px,7vw,108px);
+    line-height:.98;letter-spacing:-.02em;
+    text-wrap:balance;
+  }
+  .hero-quote .quot{color:var(--coral-light);font-style:normal;font-weight:500;display:inline-block;transform:translateY(.1em)}
+  .hero-attr{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    margin-top:28px;opacity:.8;
+  }
+  .hero-foot{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:32px;
+    border-top:1px solid rgba(255,255,255,.25);padding-top:22px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .hero-foot .meta{display:flex;gap:24px;flex-wrap:wrap}
+  .hero-foot .meta span{opacity:.7}
+  .hero-foot .meta b{font-weight:500;opacity:1;margin-left:6px}
+  .hero-issue{font-family:var(--serif);font-style:italic;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;opacity:.9}
+  .scroll-ind{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.7;justify-self:end}
+  .scroll-ind .line{width:1px;height:40px;background:#fff;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ============ TICKER ============ */
+  .ticker{
+    background:var(--ink);color:var(--sand-50);
+    border-top:1px solid #000;border-bottom:1px solid #000;
+    overflow:hidden;padding:14px 0;
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(22px,2.4vw,32px);
+    white-space:nowrap;
+  }
+  .ticker-track{display:inline-flex;gap:60px;animation:scroll 40s linear infinite}
+  .ticker span{display:inline-flex;align-items:center;gap:60px}
+  .ticker .star{color:var(--coral-light);font-style:normal;font-size:.7em;transform:translateY(-.1em)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ SECTION SCAFFOLDING ============ */
+  section{position:relative}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+  .chapter{
+    display:flex;gap:14px;align-items:baseline;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--teal-700);
+  }
+  .chapter .num{color:var(--coral);font-weight:600}
+  .chapter .bar{flex:0 0 60px;height:1px;background:var(--teal-700);opacity:.4}
+
+  /* ============ ABOUT ============ */
+  .about{padding:140px 0 120px;background:var(--cream)}
+  .about-grid{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center;margin-top:40px;
+  }
+  .about-img{
+    position:relative;aspect-ratio:4/5;overflow:hidden;
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+  .about-img:hover img{transform:scale(1.04)}
+  .about-img .tag{
+    position:absolute;bottom:16px;left:16px;
+    background:var(--cream);color:var(--ink);padding:10px 14px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .about h1{
+    font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.5vw,84px);
+    line-height:.95;letter-spacing:-.025em;margin:18px 0 24px;
+  }
+  .about h1 em{font-style:italic;color:var(--teal-700);font-weight:400}
+  .about-lede{
+    font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.35;
+    color:var(--teal-800);margin-bottom:28px;text-wrap:pretty;
+  }
+  .about-body p{font-size:16px;line-height:1.7;color:#2a3a3f;max-width:520px;margin-bottom:16px}
+  .about-body p:first-letter{
+    font-family:var(--serif);font-weight:400;font-size:56px;float:left;
+    line-height:.85;margin:4px 8px 0 -2px;color:var(--coral);
+  }
+  .about-signature{
+    margin-top:32px;display:flex;align-items:center;gap:18px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-700);
+  }
+  .about-signature .sig{
+    font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;
+    color:var(--ink);letter-spacing:-.01em;text-transform:none;
+  }
+  .about-link{
+    display:inline-flex;align-items:center;gap:10px;margin-top:28px;
+    border-bottom:1px solid var(--ink);padding-bottom:2px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .about-link:hover{color:var(--coral)}
+  .about-link .arrow{transition:transform .3s}
+  .about-link:hover .arrow{transform:translateX(4px)}
+
+  /* stats strip */
+  .stats{
+    margin-top:80px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{padding:28px 24px;border-right:1px solid var(--rule)}
+  .stat:last-child{border-right:none}
+  .stat .k{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;letter-spacing:-.02em}
+  .stat .k em{font-style:italic;color:var(--coral)}
+  .stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-700);margin-top:10px}
+
+  /* ============ GUIDES ============ */
+  .guides{background:var(--teal-900);color:var(--cream);padding:140px 0 140px;position:relative;overflow:hidden}
+  .guides::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:24px 24px;opacity:.5;pointer-events:none;
+  }
+  .guides .chapter{color:var(--teal-300)}
+  .guides .chapter .bar{background:var(--teal-300)}
+  .guides-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin:40px 0 60px}
+  .guides h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,96px);
+    line-height:.96;letter-spacing:-.025em;text-wrap:balance;max-width:16ch;
+  }
+  .guides h2 em{font-style:italic;color:var(--coral-light);font-weight:400}
+  .guides-sub{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-100);opacity:.8;max-width:280px;text-align:right}
+
+  .featured{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:40px;
+  }
+  .guide-hero{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer}
+  .guide-hero img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .guide-hero:hover img{transform:scale(1.05)}
+  .guide-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,52,0) 40%,rgba(11,42,52,.85) 100%)}
+  .guide-hero .meta{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .guide-hero .meta .k{background:var(--coral);padding:6px 10px;color:#fff}
+  .guide-hero .meta .r{background:rgba(255,255,255,.9);padding:6px 10px;color:var(--ink)}
+  .guide-hero .body{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}
+  .guide-hero h3{
+    font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,48px);
+    line-height:1.02;letter-spacing:-.015em;color:#fff;max-width:18ch;text-wrap:balance;
+  }
+  .guide-hero h3 em{font-style:italic}
+  .guide-hero .dek{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-100);margin-top:10px;opacity:.85}
+
+  .rail{display:flex;flex-direction:column;gap:20px}
+  .rail-item{
+    display:grid;grid-template-columns:160px 1fr;gap:20px;padding:20px 0;
+    border-top:1px solid rgba(255,255,255,.15);
+    cursor:pointer;transition:padding .3s;
+  }
+  .rail-item:last-child{border-bottom:1px solid rgba(255,255,255,.15)}
+  .rail-item:hover{padding-left:8px}
+  .rail-thumb{aspect-ratio:1;overflow:hidden;background:var(--teal-800)}
+  .rail-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .rail-item:hover .rail-thumb img{transform:scale(1.08)}
+  .rail-body{display:flex;flex-direction:column;justify-content:space-between}
+  .rail-body .cat{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-light);margin-bottom:8px}
+  .rail-body h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
+  .rail-body h4 em{font-style:italic}
+  .rail-body .f{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-300);margin-top:10px}
+
+  .guides-foot{margin-top:48px;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:16px 24px;border:1px solid var(--cream);color:var(--cream);
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    transition:all .3s;
+  }
+  .btn-ghost:hover{background:var(--cream);color:var(--ink)}
+  .guides-count{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-200)}
+
+  /* ============ BY REGION (horizontal scroll map) ============ */
+  .regions{padding:140px 0 120px;background:var(--sand-50);overflow:hidden}
+  .regions-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin:40px 0 60px}
+  .regions h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.5vw,88px);
+    line-height:.96;letter-spacing:-.025em;
+  }
+  .regions h2 em{font-style:italic;color:var(--teal-700);font-weight:400}
+  .regions-sub{color:var(--teal-800);font-size:16px;line-height:1.6;max-width:440px;text-wrap:pretty}
+  .region-scroll{
+    display:flex;gap:24px;overflow-x:auto;padding:20px 40px 40px;
+    scroll-snap-type:x mandatory;scroll-padding-left:40px;
+    margin:0 -40px;
+  }
+  .region-scroll::-webkit-scrollbar{height:6px}
+  .region-scroll::-webkit-scrollbar-track{background:var(--sand-100)}
+  .region-scroll::-webkit-scrollbar-thumb{background:var(--teal-700)}
+  .region{
+    flex:0 0 380px;scroll-snap-align:start;background:var(--cream);
+    display:flex;flex-direction:column;
+    transition:transform .4s;cursor:pointer;
+  }
+  .region:hover{transform:translateY(-6px)}
+  .region-img{aspect-ratio:4/5;overflow:hidden;position:relative}
+  .region-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+  .region:hover .region-img img{transform:scale(1.06)}
+  .region-img .num{
+    position:absolute;top:14px;left:14px;background:var(--cream);color:var(--ink);
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:6px 10px;
+  }
+  .region-img .tag{
+    position:absolute;bottom:14px;right:14px;background:var(--coral);color:#fff;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;
+  }
+  .region-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
+  .region-body h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.015em}
+  .region-body h3 em{font-style:italic;color:var(--teal-700)}
+  .region-body .count{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-700)}
+  .region-body p{font-size:14px;color:#455b60;line-height:1.5;margin-top:4px}
+
+  .region-nav{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+  .region-nav button{
+    width:48px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:all .3s;
+  }
+  .region-nav button:hover{background:var(--ink);color:var(--cream)}
+  .region-nav svg{width:18px;height:18px}
+
+  /* ============ WHO IS IT FOR (pinned scrolly) ============ */
+  .who{
+    position:relative;background:var(--ink);color:var(--cream);
+    padding:140px 0 140px;overflow:hidden;
+  }
+  .who .wrap{position:relative;z-index:2}
+  .who-bg{
+    position:absolute;inset:0;z-index:1;
+    background-image:url('https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/70ffdb0a-b7ec-4ba5-8f65-d2a06ee606ed/Villas-Airbnb-Thailand-Foliage.jpg');
+    background-size:cover;background-position:center;
+    opacity:.22;filter:blur(1px);
+  }
+  .who .chapter{color:var(--coral-light)}
+  .who .chapter .bar{background:var(--coral-light)}
+  .who h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,120px);
+    line-height:.95;letter-spacing:-.03em;max-width:22ch;margin:40px 0 60px;
+    text-wrap:balance;
+  }
+  .who h2 em{font-style:italic;color:var(--coral-light);font-weight:400}
+  .who h2 .under{border-bottom:2px solid var(--coral-light);padding-bottom:4px}
+
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.2)}
+  .who-card{padding:40px 28px 44px;border-right:1px solid rgba(255,255,255,.2);position:relative}
+  .who-card:last-child{border-right:none}
+  .who-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--coral-light)}
+  .who-card h3{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em;margin:28px 0 16px}
+  .who-card h3 em{font-style:italic}
+  .who-card p{font-size:15px;line-height:1.55;color:rgba(245,239,227,.85);max-width:32ch}
+  .who-card .ic{
+    margin-top:28px;width:48px;height:48px;border:1px solid rgba(255,255,255,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:22px;color:var(--coral-light);
+  }
+
+  /* ============ START HERE (numbered flow) ============ */
+  .start{background:var(--cream);padding:140px 0 140px}
+  .start-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin:40px 0 60px}
+  .start h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,6vw,96px);
+    line-height:.95;letter-spacing:-.025em;
+  }
+  .start h2 em{font-style:italic;color:var(--coral)}
+  .start-sub{font-family:var(--serif);font-size:22px;font-weight:300;line-height:1.4;color:var(--teal-800);max-width:460px}
+  .start-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .step{
+    background:var(--cream);padding:36px 26px 40px;position:relative;cursor:pointer;
+    transition:background .4s;
+  }
+  .step:hover{background:var(--sand-50)}
+  .step .n{
+    font-family:var(--serif);font-weight:300;font-size:72px;line-height:.85;
+    color:var(--teal-700);letter-spacing:-.03em;
+  }
+  .step .n em{font-style:italic;color:var(--coral)}
+  .step h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:28px 0 10px}
+  .step p{font-size:14px;line-height:1.55;color:#455b60}
+  .step .time{
+    margin-top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal-700);display:flex;justify-content:space-between;align-items:center;
+  }
+  .step .time .arr{font-size:14px;transition:transform .3s}
+  .step:hover .time .arr{transform:translateX(6px)}
+
+  /* ============ LATEST POSTS (editorial list) ============ */
+  .latest{background:var(--teal-800);color:var(--cream);padding:140px 0 140px;position:relative;overflow:hidden}
+  .latest .chapter{color:var(--sand-200)}
+  .latest .chapter .bar{background:var(--sand-200)}
+  .latest-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin:40px 0 20px}
+  .latest h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.5vw,80px);line-height:.96;letter-spacing:-.02em}
+  .latest h2 em{font-style:italic;color:var(--coral-light)}
+  .latest-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-100);opacity:.75}
+
+  .post{
+    display:grid;grid-template-columns:80px 120px 1fr 180px 60px;gap:32px;align-items:center;
+    padding:28px 0;border-top:1px solid rgba(255,255,255,.15);cursor:pointer;
+    transition:padding .4s;
+  }
+  .post:last-child{border-bottom:1px solid rgba(255,255,255,.15)}
+  .post:hover{padding-left:16px;background:rgba(255,255,255,.03)}
+  .post .num{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--coral-light)}
+  .post .thumb{aspect-ratio:4/3;overflow:hidden}
+  .post .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .post:hover .thumb img{transform:scale(1.08)}
+  .post .title{display:flex;flex-direction:column;gap:6px}
+  .post .cat{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-200)}
+  .post h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em;max-width:24ch}
+  .post h3 em{font-style:italic}
+  .post .meta{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--sand-100);opacity:.7;display:flex;flex-direction:column;gap:4px;text-align:right}
+  .post .arr{font-family:var(--serif);font-size:24px;color:var(--coral-light);text-align:right;transition:transform .3s}
+  .post:hover .arr{transform:translateX(8px)}
+
+  /* ============ REFERENCE (currency + prices) ============ */
+  .reference{padding:140px 0 140px;background:var(--sand-50)}
+  .ref-head{margin:40px 0 50px;max-width:720px}
+  .reference h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.025em}
+  .reference h2 em{font-style:italic;color:var(--teal-700)}
+  .ref-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-700);margin-top:20px}
+  .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .ref-card{background:var(--cream);border:1px solid var(--rule);padding:32px 32px 28px}
+  .ref-card h3{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.01em;margin-bottom:4px}
+  .ref-card h3 em{font-style:italic;color:var(--coral)}
+  .ref-card .upd{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-700);margin-bottom:22px}
+  .ref-row{
+    display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 0;border-bottom:1px dotted var(--rule);
+    font-size:14px;
+  }
+  .ref-row:last-child{border-bottom:none}
+  .ref-row .a{font-family:var(--mono);font-size:12px;color:var(--teal-800)}
+  .ref-row .d{border-bottom:1px dotted var(--rule);transform:translateY(-4px);min-width:20px}
+  .ref-row .b{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--ink)}
+  .ref-row .b em{font-style:italic;color:var(--coral);font-weight:400}
+
+  /* ============ NEWSLETTER ============ */
+  .news{background:var(--teal-900);color:var(--cream);padding:140px 0 120px;position:relative;overflow:hidden}
+  .news::before{
+    content:"";position:absolute;top:-200px;right:-200px;width:600px;height:600px;
+    border-radius:50%;background:radial-gradient(circle,var(--coral) 0%,transparent 65%);opacity:.2;
+    animation:float 8s ease-in-out infinite alternate;
+  }
+  @keyframes float{from{transform:translate(0,0)}to{transform:translate(-40px,30px)}}
+  .news-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2}
+  .news .chapter{color:var(--coral-light);justify-content:center}
+  .news .chapter .bar{background:var(--coral-light)}
+  .news h2{
+    font-family:var(--serif);font-weight:300;font-size:clamp(48px,6.5vw,104px);
+    line-height:.95;letter-spacing:-.03em;margin:32px 0 20px;text-wrap:balance;
+  }
+  .news h2 em{font-style:italic;color:var(--coral-light)}
+  .news p{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.4;color:var(--sand-100);max-width:560px;margin:0 auto 48px}
+  .news form{
+    display:grid;grid-template-columns:1fr auto;gap:0;max-width:560px;margin:0 auto;
+    border-bottom:1px solid var(--cream);
+  }
+  .news input{
+    background:transparent;border:none;padding:18px 4px;
+    font-family:var(--serif);font-size:22px;color:var(--cream);outline:none;
+  }
+  .news input::placeholder{color:rgba(245,239,227,.4);font-style:italic}
+  .news button{
+    background:transparent;border:none;color:var(--cream);cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    padding:18px 8px;display:flex;align-items:center;gap:10px;transition:gap .3s;
+  }
+  .news button:hover{gap:16px}
+  .news .privacy{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand-200);opacity:.7;margin-top:20px}
+  .news .readers{
+    margin-top:64px;display:flex;justify-content:center;gap:48px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-200);
+  }
+  .news .readers b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;color:var(--coral-light);display:block;letter-spacing:-.01em;text-transform:none}
+
+  /* ============ FOOTER ============ */
+  .footer{background:var(--ink);color:var(--sand-100);padding:80px 0 32px}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.15)}
+  .foot-brand .mark{font-family:var(--serif);font-weight:400;font-size:48px;letter-spacing:-.02em;line-height:1}
+  .foot-brand .mark em{font-style:italic;color:var(--coral-light)}
+  .foot-brand p{font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;color:var(--sand-200);margin-top:14px;max-width:32ch;line-height:1.3}
+  .foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-light);margin-bottom:20px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-family:var(--serif);font-size:18px;font-weight:300}
+  .foot-col a:hover{color:var(--coral-light);font-style:italic}
+  .foot-bot{padding-top:24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-200);opacity:.6}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive-ish */
+  @media (max-width:960px){
+    .about-grid,.guides-head,.regions-head,.start-head,.latest-head,.featured{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .who-grid{grid-template-columns:1fr}
+    .who-card{border-right:none;border-bottom:1px solid rgba(255,255,255,.2)}
+    .start-flow{grid-template-columns:1fr 1fr}
+    .post{grid-template-columns:60px 80px 1fr 40px;gap:16px}
+    .post .meta{display:none}
+    .ref-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="left">
+    <a href="#"><span class="dot"></span>Live from Ko Samui</a>
+  </div>
+  <a class="brand" href="#">Ted <em>in</em> Thailand</a>
+  <div class="right">
+    <a href="#guides">Guides</a>
+    <a href="#regions">Regions</a>
+    <a href="#about">About</a>
+    <a href="#news">Subscribe</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-inner">
+    <div class="hero-quote reveal">
+      <span class="quot">“</span>The world is a book, and those who do not travel <em>read only a page.</em>
+      <div class="hero-attr">— Saint Augustine · Volume XXIV · 2026</div>
+    </div>
+    <div class="hero-foot">
+      <div class="meta">
+        <span>Issue<b>№ 24</b></span>
+        <span>Region<b>Ang Thong</b></span>
+        <span>Edition<b>Spring ’26</b></span>
+      </div>
+      <div class="hero-issue">A field journal from the Gulf of Thailand</div>
+      <div class="scroll-ind">
+        <span>Scroll</span>
+        <span class="line"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>
+      Bangkok, 32°C <span class="star">✦</span>
+      Chiang Mai burning season easing <span class="star">✦</span>
+      Baht holding at 31 USD <span class="star">✦</span>
+      Ferry to Ko Tao running <span class="star">✦</span>
+      Songkran crowds thinning <span class="star">✦</span>
+      Monsoon begins May 18 <span class="star">✦</span>
+      New guide: Railay after dark <span class="star">✦</span>
+    </span>
+    <span>
+      Bangkok, 32°C <span class="star">✦</span>
+      Chiang Mai burning season easing <span class="star">✦</span>
+      Baht holding at 31 USD <span class="star">✦</span>
+      Ferry to Ko Tao running <span class="star">✦</span>
+      Songkran crowds thinning <span class="star">✦</span>
+      Monsoon begins May 18 <span class="star">✦</span>
+      New guide: Railay after dark <span class="star">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">I.</span><span class="bar"></span><span>The Editor</span></div>
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.squarespace-cdn.com/content/v1/5ec321c2af33de48734cc929/1589847885682-4SJJQ5W623AFACST4YVB/20140301_Trade-151_0124-copy.jpg" alt="Ted" />
+        <div class="tag">Ted · Ko Lanta · 2025</div>
+      </div>
+      <div class="about-body reveal">
+        <h1>Hey, <em>I’m Ted.</em></h1>
+        <p class="about-lede">Eight years ago I came for two weeks. I stayed. This is what I’ve learned about the place I now call home.</p>
+        <p>What started as a short vacation turned into a life-altering decision to move to paradise — and I have no regrets. For almost a decade I’ve been photographing beaches, interviewing drivers, sleeping in hill-tribe guesthouses, and eating far too much boat-noodle soup, all so you don’t have to wing it.</p>
+        <p>Every guide here is field-tested and rewritten the week a road changes, a ferry reroutes, or a hotel forgets what made it good. No affiliate fluff. No paid placements. Just the version of Thailand I’d send my own family to.</p>
+        <div class="about-signature">
+          <span class="sig">— Ted</span>
+          <span>Editor & Photographer</span>
+        </div>
+        <a class="about-link" href="#">More about me <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="k"><em>8</em></div><div class="l">Years on the ground</div></div>
+      <div class="stat"><div class="k">77</div><div class="l">Provinces covered</div></div>
+      <div class="stat"><div class="k">412</div><div class="l">Guides published</div></div>
+      <div class="stat"><div class="k"><em>0</em></div><div class="l">Paid placements</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="guides" id="guides">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">II.</span><span class="bar"></span><span>The Guides</span></div>
+    <div class="guides-head">
+      <h2 class="reveal">All-you-need-to-know guides — <em>in depth,</em> no fluff.</h2>
+      <div class="guides-sub reveal">Field-tested · Updated for 2026 · On-the-ground tips you won’t find in guidebooks.</div>
+    </div>
+
+    <div class="featured">
+      <a class="guide-hero reveal" href="#">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/db84d88b-5ac5-403d-9ed0-ab3dc669782d/Longtail-boats-Phi+Phi-Islands-Thailand-Water.jpg" alt="Phi Phi" />
+        <div class="meta">
+          <span class="k">Essential</span>
+          <span class="r">Guide № 01</span>
+        </div>
+        <div class="body">
+          <h3>The unglossy, <em>unvarnished</em> guide to the Phi Phi Islands</h3>
+          <div class="dek">Krabi · 24-min read · Updated Apr 2026</div>
+        </div>
+      </a>
+
+      <div class="rail">
+        <a class="rail-item reveal" href="#">
+          <div class="rail-thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" /></div>
+          <div class="rail-body">
+            <div>
+              <div class="cat">Islands</div>
+              <h4>Ang Thong, <em>quietly</em> — kayaking the 42 islands in a single day</h4>
+            </div>
+            <div class="f">18 min · Samui Archipelago</div>
+          </div>
+        </a>
+        <a class="rail-item reveal" href="#">
+          <div class="rail-thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/70ffdb0a-b7ec-4ba5-8f65-d2a06ee606ed/Villas-Airbnb-Thailand-Foliage.jpg" alt="" /></div>
+          <div class="rail-body">
+            <div>
+              <div class="cat">Stays</div>
+              <h4>Villas <em>vs.</em> hotels — where to splurge, where to save</h4>
+            </div>
+            <div class="f">14 min · Nationwide</div>
+          </div>
+        </a>
+        <a class="rail-item reveal" href="#">
+          <div class="rail-thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/db84d88b-5ac5-403d-9ed0-ab3dc669782d/Longtail-boats-Phi+Phi-Islands-Thailand-Water.jpg" alt="" /></div>
+          <div class="rail-body">
+            <div>
+              <div class="cat">Food</div>
+              <h4>A northern Thai <em>eating plan</em> — six days in Chiang Mai</h4>
+            </div>
+            <div class="f">22 min · Lanna</div>
+          </div>
+        </a>
+        <a class="rail-item reveal" href="#">
+          <div class="rail-thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" /></div>
+          <div class="rail-body">
+            <div>
+              <div class="cat">Logistics</div>
+              <h4>The ferry system, <em>demystified</em> — from the Gulf to Andaman</h4>
+            </div>
+            <div class="f">11 min · All coasts</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="guides-foot">
+      <span class="guides-count">Showing 5 of 412</span>
+      <a class="btn-ghost" href="#">All guides <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section class="regions" id="regions">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">III.</span><span class="bar"></span><span>By Region</span></div>
+    <div class="regions-head">
+      <h2 class="reveal">Thailand, <em>by region</em></h2>
+      <p class="regions-sub reveal">Seventy-seven provinces, six quite different countries wearing the same flag. Start wherever your curiosity points.</p>
+    </div>
+  </div>
+
+  <div class="region-scroll">
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" />
+        <span class="num">01 / 06</span>
+        <span class="tag">Tropical</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>Gulf</em></h3>
+        <span class="count">62 guides · Samui, Tao, Phangan</span>
+        <p>The gentle coast. Soft sand, coconut roads, ferries to everywhere worth going.</p>
+      </div>
+    </a>
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/db84d88b-5ac5-403d-9ed0-ab3dc669782d/Longtail-boats-Phi+Phi-Islands-Thailand-Water.jpg" alt="" />
+        <span class="num">02 / 06</span>
+        <span class="tag">Dramatic</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>Andaman</em></h3>
+        <span class="count">84 guides · Phuket, Krabi, Phi Phi</span>
+        <p>Limestone towers, blue water, better food than its reputation suggests.</p>
+      </div>
+    </a>
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/70ffdb0a-b7ec-4ba5-8f65-d2a06ee606ed/Villas-Airbnb-Thailand-Foliage.jpg" alt="" />
+        <span class="num">03 / 06</span>
+        <span class="tag">Cool</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>North</em></h3>
+        <span class="count">51 guides · Chiang Mai, Pai, Lanna</span>
+        <p>Mountain air, temples in mist, khao soi at 1am on a street corner.</p>
+      </div>
+    </a>
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" />
+        <span class="num">04 / 06</span>
+        <span class="tag">Rural</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>Isaan</em></h3>
+        <span class="count">38 guides · Ubon, Nong Khai, Buriram</span>
+        <p>The Thailand few foreigners meet. Rice plains, temple fairs, spicier everything.</p>
+      </div>
+    </a>
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/db84d88b-5ac5-403d-9ed0-ab3dc669782d/Longtail-boats-Phi+Phi-Islands-Thailand-Water.jpg" alt="" />
+        <span class="num">05 / 06</span>
+        <span class="tag">Electric</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>Capital</em></h3>
+        <span class="count">94 guides · Bangkok, Thonburi</span>
+        <p>Loud, kind, endless. The easiest city in the world to love on day three.</p>
+      </div>
+    </a>
+    <a class="region" href="#">
+      <div class="region-img">
+        <img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/70ffdb0a-b7ec-4ba5-8f65-d2a06ee606ed/Villas-Airbnb-Thailand-Foliage.jpg" alt="" />
+        <span class="num">06 / 06</span>
+        <span class="tag">Border</span>
+      </div>
+      <div class="region-body">
+        <h3>The <em>Deep South</em></h3>
+        <span class="count">21 guides · Hat Yai, Satun</span>
+        <p>Malay-inflected food and fewer travelers. Go slow, read the news first.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="wrap">
+    <div class="region-nav">
+      <button aria-label="Previous region" onclick="scrollRegions(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button aria-label="Next region" onclick="scrollRegions(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="who">
+  <div class="who-bg"></div>
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">IV.</span><span class="bar"></span><span>The Reader</span></div>
+    <h2 class="reveal">Who is <em>Ted in Thailand</em> <span class="under">for?</span></h2>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <span class="n">01 / Planners</span>
+        <h3><em>Travelers</em> who prefer smart planning to luck.</h3>
+        <p>You read the fine print. You’d rather know the shoulder-season trade-offs than discover them on a soaking-wet tuk-tuk.</p>
+        <div class="ic">✦</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="n">02 / Together</span>
+        <h3><em>Families</em>, couples, independent travelers.</h3>
+        <p>People who want comfort and clarity. Who want the good hotel but also the off-menu noodle place around the corner.</p>
+        <div class="ic">◊</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="n">03 / Curious</span>
+        <h3><em>People</em> who value original insight over curated ads.</h3>
+        <p>You can smell an affiliate link from a mile away. You’d rather read one honest sentence than ten breathless ones.</p>
+        <div class="ic">☼</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START HERE -->
+<section class="start">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">V.</span><span class="bar"></span><span>Start Here</span></div>
+    <div class="start-head">
+      <h2 class="reveal">First time? <em>Read these four, in order.</em></h2>
+      <p class="start-sub reveal">A quick-start sequence I hand every friend before they land in Suvarnabhumi. Ninety minutes of reading will save you a week of fumbling.</p>
+    </div>
+    <div class="start-flow">
+      <a class="step reveal" href="#">
+        <div class="n"><em>01</em></div>
+        <h3>The 14-day foundation itinerary</h3>
+        <p>The route I’d take if I had to design a first trip from scratch. North, Gulf, Bangkok. No missed ferries.</p>
+        <div class="time"><span>22 min read</span><span class="arr">→</span></div>
+      </a>
+      <a class="step reveal" href="#">
+        <div class="n"><em>02</em></div>
+        <h3>When to come (and when not to)</h3>
+        <p>The honest month-by-month weather map. Why March is beautiful in the south and brutal in the north.</p>
+        <div class="time"><span>9 min read</span><span class="arr">→</span></div>
+      </a>
+      <a class="step reveal" href="#">
+        <div class="n"><em>03</em></div>
+        <h3>Money, SIMs & the airport exit</h3>
+        <p>ATMs vs. exchange booths, the Grab-vs-taxi math, and the one arrival-hall mistake everyone makes.</p>
+        <div class="time"><span>7 min read</span><span class="arr">→</span></div>
+      </a>
+      <a class="step reveal" href="#">
+        <div class="n"><em>04</em></div>
+        <h3>How to eat in Thailand</h3>
+        <p>The ten dishes to learn by name, the five things to never order from a cart, and where to drink the water.</p>
+        <div class="time"><span>14 min read</span><span class="arr">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST POSTS -->
+<section class="latest">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">VI.</span><span class="bar"></span><span>The Feed</span></div>
+    <div class="latest-head">
+      <h2 class="reveal">Latest <em>dispatches</em></h2>
+      <div class="latest-sub reveal">New every Tuesday · 412 in the archive</div>
+    </div>
+
+    <a class="post reveal" href="#">
+      <span class="num">№ 412</span>
+      <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" /></div>
+      <div class="title"><span class="cat">Dispatch · Ang Thong</span><h3>A full day <em>alone</em> in a marine park</h3></div>
+      <div class="meta"><span>Apr 19, 2026</span><span>18 min</span></div>
+      <span class="arr">→</span>
+    </a>
+    <a class="post reveal" href="#">
+      <span class="num">№ 411</span>
+      <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/db84d88b-5ac5-403d-9ed0-ab3dc669782d/Longtail-boats-Phi+Phi-Islands-Thailand-Water.jpg" alt="" /></div>
+      <div class="title"><span class="cat">Review · Phi Phi</span><h3>Zeavola, revisited — <em>is it still worth it in 2026?</em></h3></div>
+      <div class="meta"><span>Apr 12, 2026</span><span>11 min</span></div>
+      <span class="arr">→</span>
+    </a>
+    <a class="post reveal" href="#">
+      <span class="num">№ 410</span>
+      <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/70ffdb0a-b7ec-4ba5-8f65-d2a06ee606ed/Villas-Airbnb-Thailand-Foliage.jpg" alt="" /></div>
+      <div class="title"><span class="cat">Essay · Bangkok</span><h3>The BTS at 6am, a short <em>love letter</em></h3></div>
+      <div class="meta"><span>Apr 05, 2026</span><span>6 min</span></div>
+      <span class="arr">→</span>
+    </a>
+    <a class="post reveal" href="#">
+      <span class="num">№ 409</span>
+      <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/696578f8430c5d556b420a4d/3834bbce-9af1-47c4-a45a-093f92e32315/Thailand-Ang-Thong-National-Park-TIT-Resized.jpg" alt="" /></div>
+      <div class="title"><span class="cat">Guide · Chiang Mai</span><h3>Sunday night market, <em>minus the crowds</em></h3></div>
+      <div class="meta"><span>Mar 29, 2026</span><span>9 min</span></div>
+      <span class="arr">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="reference">
+  <div class="wrap">
+    <div class="chapter reveal"><span class="num">VII.</span><span class="bar"></span><span>Reference Desk</span></div>
+    <div class="ref-head reveal">
+      <h2>Quick <em>numbers</em>, kept current.</h2>
+      <div class="ref-sub">Updated monthly · rounded, honest, not rate-gamed</div>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card reveal">
+        <h3>Currency <em>conversions</em></h3>
+        <div class="upd">Last updated · April 2026</div>
+        <div class="ref-row"><span class="a">10 USD</span><span class="d"></span><span class="b">310 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 EUR</span><span class="d"></span><span class="b">370 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 GBP</span><span class="d"></span><span class="b">425 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 AUD</span><span class="d"></span><span class="b">220 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 CAD</span><span class="d"></span><span class="b">230 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 CNY</span><span class="d"></span><span class="b">45 <em>฿</em></span></div>
+        <div class="ref-row"><span class="a">10 CHF</span><span class="d"></span><span class="b">405 <em>฿</em></span></div>
+      </div>
+      <div class="ref-card reveal">
+        <h3>Common Thailand <em>prices</em></h3>
+        <div class="upd">Last updated · March 2026</div>
+        <div class="ref-row"><span class="a">10-min taxi / rideshare</span><span class="d"></span><span class="b">80 <em>฿</em> · $3</span></div>
+        <div class="ref-row"><span class="a">10-min tuk-tuk</span><span class="d"></span><span class="b">100 <em>฿</em> · $3</span></div>
+        <div class="ref-row"><span class="a">6-hour day driver</span><span class="d"></span><span class="b">2,000 <em>฿</em> · $65</span></div>
+        <div class="ref-row"><span class="a">Budget private room</span><span class="d"></span><span class="b">600 <em>฿</em> · $20</span></div>
+        <div class="ref-row"><span class="a">Mid-range hotel</span><span class="d"></span><span class="b">1,800 <em>฿</em> · $60</span></div>
+        <div class="ref-row"><span class="a">Luxury hotel</span><span class="d"></span><span class="b">4,000 <em>฿</em> · $130</span></div>
+        <div class="ref-row"><span class="a">Street-food meal</span><span class="d"></span><span class="b">50 <em>฿</em> · $2</span></div>
+        <div class="ref-row"><span class="a">1-hour Thai massage</span><span class="d"></span><span class="b">300 <em>฿</em> · $10</span></div>
+        <div class="ref-row"><span class="a">Laundry (per kg)</span><span class="d"></span><span class="b">40 <em>฿</em> · $1.30</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="news-inner">
+      <div class="chapter reveal"><span class="num">VIII.</span><span class="bar"></span><span>Subscribe</span></div>
+      <h2 class="reveal">Join <em>5,000+</em> monthly readers.</h2>
+      <p class="reveal">Occasional Thailand updates — seasonal tips, under-the-radar deals, the odd photo essay. No spam, no affiliate nonsense.</p>
+      <form class="reveal" onsubmit="event.preventDefault();this.innerHTML='<span style=\'font-family:var(--serif);font-style:italic;font-size:22px;padding:18px 0;display:block\'>Thank you. See you Tuesday. ✦</span>'">
+        <input type="email" placeholder="your@email.com" required />
+        <button type="submit">Subscribe →</button>
+      </form>
+      <div class="privacy reveal">One email a month · Unsubscribe in one click</div>
+      <div class="readers reveal">
+        <div><b>5,120</b>readers</div>
+        <div><b>47</b>countries</div>
+        <div><b>1</b>writer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="mark">Ted <em>in</em> Thailand</div>
+        <p>A field journal from paradise, updated every Tuesday.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Journal</h4>
+        <ul>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Dispatches</a></li>
+          <li><a href="#">Regions</a></li>
+          <li><a href="#">Start here</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Desk</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Colophon</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Threads</a></li>
+          <li><a href="#">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Ted in Thailand · Made in Ko Samui</span>
+      <span>Volume XXIV · Issue 24</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // regions horizontal scroll
+  function scrollRegions(dir){
+    const s = document.querySelector('.region-scroll');
+    s.scrollBy({left: dir * (s.clientWidth * .6), behavior:'smooth'});
+  }
+
+  // hero parallax
+  const heroImg = document.querySelector('.hero-img');
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    if(y < 900 && heroImg){ heroImg.style.transform = `scale(1.08) translateY(${y*0.2}px)`; }
+  },{passive:true});
+</script>
+</body>
+</html>
